@@ -22,3 +22,20 @@ footer { border-top: 1px solid #ddd8ea; padding: 24px 0 40px }
   aside { padding: 28px }
   .device { width: 130px; margin-bottom: 32px }
 }
+
+section, aside { min-width: 0; overflow-wrap: anywhere }
+fieldset { margin: 20px 0; padding: 0; border: 0; min-width: 0 }
+legend { padding: 0; font-weight: 700 }
+.option { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid #dcd5eb; border-radius: 12px; margin: 8px 0; cursor: pointer; background: #fff }
+.option input { width: 18px; height: 18px; flex: none; margin: 3px 0 0; accent-color: #6636b8 }
+.option small { display: block; color: #5a526e; font-size: 14px }
+.option:has(:checked) { border-color: #7243c7; background: #f3efff }
+.option:has(:disabled) { background: #f4f2f6; color: #696473; cursor: default }
+a { color: #5530a1; font-weight: 650; text-underline-offset: 4px }
+.boards-link { display: inline-block; margin-top: 18px; font-size: 16px }
+.catalog { display: block; max-width: 760px; padding: 26px 0 48px }
+.catalog h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.07 }
+.catalog article { border-top: 1px solid #ded6ef; padding: 22px 0 }
+.catalog h2 { margin: 6px 0 }
+.catalog .label { letter-spacing: .08em }
+@media(max-width:740px) { main {gap:24px} }

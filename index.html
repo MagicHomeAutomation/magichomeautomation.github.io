@@ -16,21 +16,28 @@
     <section>
       <p class="label">USB setup preview</p>
       <h1>Magic Box<br>Installer</h1>
-      <p class="intro">Check whether your browser supports a first-time USB installation for the Magic Box Mini.</p>
-      <div class="result">
+      <p class="intro">Install the latest firmware on a blank Mini-compatible board. Connecting restarts the selected board. Leave other controllers unplugged.</p>
+      <fieldset id="model">
+        <legend>Choose your board</legend>
+        <label class="option"><input type="radio" id="match" name="board" value="mini" autocomplete="off"><span><strong>Magic Box Mini</strong><small>Waveshare ESP32-S3-Touch-AMOLED-2.16</small></span></label>
+        <label class="option"><input type="radio" name="board" value="touch" disabled><span><strong>Magic Box Touch</strong><small>Under evaluation · No firmware available</small></span></label>
+      </fieldset>
+      <p id="version" hidden><strong>Current Firmware Version:</strong> 0.0.6-dev · Build 803</p>
+      <div class="result" role="status">
         <strong id="result">Browser check unavailable</strong>
         <p id="hint">Enable JavaScript to check Web Serial support.</p>
       </div>
-      <p class="note">Firmware installation is coming soon. This preview checks your browser only. It cannot access or modify your Mini.</p>
+      <p class="note">Firmware installation is coming soon. This preview checks your browser only. It cannot access or modify your board.</p>
     </section>
-    <aside aria-label="Magic Box Mini setup requirements">
+    <aside aria-label="Setup requirements">
       <div class="device" aria-hidden="true"><img src="hat.png" alt=""></div>
       <h2>What you’ll need</h2>
       <ul>
-        <li>Magic Box Mini</li>
-        <li>USB data cable</li>
+        <li>A compatible development board</li>
+        <li>A USB data cable</li>
         <li>Google Chrome on a computer</li>
       </ul>
+      <a class="boards-link" href="boards.html" target="_blank" rel="noopener noreferrer">Compatible boards &amp; where to buy ↗</a>
     </aside>
   </main>
   <footer><strong>Already see the welcome screen?</strong> Continue on your Mini, scan its QR code with your phone and connect to Wi-Fi. Then open Magic Home in Home Assistant to adopt it.</footer>

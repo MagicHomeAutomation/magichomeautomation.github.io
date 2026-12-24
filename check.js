@@ -11,3 +11,9 @@ if (!window.isSecureContext) {
   result.textContent = "Web Serial available";
   hint.textContent = "Your browser supports USB serial connections. Device compatibility has not been checked.";
 }
+
+const model = document.getElementById("match");
+const version = document.getElementById("version");
+function showVersion() { version.hidden = !model.checked; }
+model.addEventListener("change", showVersion);
+showVersion();
