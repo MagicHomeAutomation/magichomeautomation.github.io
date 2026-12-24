@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Magic Box Installer · Magic Home</title>
+  <link rel="icon" href="hat.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="check.js"></script>
+</head>
+<body>
+  <header><img src="hat.png" width="42" height="42" alt="">Magic Home</header>
+  <main>
+    <section>
+      <p class="label">USB setup preview</p>
+      <h1>Magic Box<br>Installer</h1>
+      <p class="intro">Check whether your browser supports a first-time USB installation for the Magic Box Mini.</p>
+      <div class="result">
+        <strong id="result">Browser check unavailable</strong>
+        <p id="hint">Enable JavaScript to check Web Serial support.</p>
+      </div>
+      <p class="note">Firmware installation is coming soon. This preview checks your browser only. It cannot access or modify your Mini.</p>
+    </section>
+    <aside aria-label="Magic Box Mini setup requirements">
+      <div class="device" aria-hidden="true"><img src="hat.png" alt=""></div>
+      <h2>What you’ll need</h2>
+      <ul>
+        <li>Magic Box Mini</li>
+        <li>USB data cable</li>
+        <li>Google Chrome on a computer</li>
+      </ul>
+    </aside>
+  </main>
+  <footer><strong>Already see the welcome screen?</strong> Continue on your Mini, scan its QR code with your phone and connect to Wi-Fi. Then open Magic Home in Home Assistant to adopt it.</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+* { box-sizing: border-box }
+body { margin: auto; max-width: 1090px; padding: 0 6%; background: #fbfafc; color: #201b30; font: 17px/1.55 system-ui, sans-serif }
+header { display: flex; gap: 12px; align-items: center; padding: 30px 0; font-size: 21px; font-weight: 700; letter-spacing: -.04em }
+main { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 9%; padding: 48px 0 60px }
+.label { color: #6e41c3; font-size: 13px; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; margin: 0 }
+h1 { font-size: clamp(50px, 7vw, 82px); letter-spacing: -.065em; line-height: .99; margin: 18px 0 24px }
+.intro { font-size: 19px; color: #514961 }
+.result { margin-top: 30px; padding: 14px 20px; border-left: 3px solid #7347cb; background: #f0ecfc; border-radius: 0 12px 12px 0 }
+.result p, .note, footer { font-size: 15px; color: #575068 }
+.result p { margin: 4px 0 0 }
+.note { margin-bottom: 0 }
+aside { background: #eae4fa; border-radius: 30px; padding: 48px 10% 34px }
+.device { width: min(75%,210px); margin: 0 auto 44px; aspect-ratio: 1; border-radius: 26%; background: #151321; border: 6px solid #363143; display: grid; place-items: center; transform: rotate(-8deg); box-shadow: 0 6px 0 #100f19, 0 18px 35px #37206b40 }
+.device img { width: 52%; filter: brightness(1.6) }
+h2 { font-size: 22px; letter-spacing: -.04em; margin: 0 }
+ul { padding-left: 20px; margin: 10px 0 0; font-size: 16px }
+li { padding: 4px 0 }
+li::marker { color: #7347cb }
+footer { border-top: 1px solid #ddd8ea; padding: 24px 0 40px }
+@media (max-width: 740px) {
+  main { grid-template-columns: 1fr; padding: 18px 0 30px; gap: 30px }
+  aside { padding: 28px }
+  .device { width: 130px; margin-bottom: 32px }
+}
