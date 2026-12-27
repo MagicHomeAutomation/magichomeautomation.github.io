@@ -1,0 +1,25 @@
+# Magic Box Firmware License
+
+Version 1.0 · Proprietary software · No license fee
+
+Copyright (c) 2026 Maximiliano R A Santos Tecnologia da Informacao LTDA. All rights reserved in its original work, subject to the permissions below.
+
+## What this license covers
+
+Maximiliano R A Santos Tecnologia da Informacao LTDA (“we”) licenses its compiled Magic Box firmware to the device owner and to anyone the owner authorizes to install or maintain it. This license covers an official binary for a compatible board, including the first-party boot and installation data delivered with that binary. The accompanying EULA.md explains use, delivery and recovery.
+
+## Permission to install and deliver
+
+You may obtain a release from our official installer, repository or designated update service, install it on compatible hardware, run it, and keep private copies for installation, backup and recovery. We charge no firmware license fee. There is no license limit on the number of devices, rooms, properties or Home Assistant installations.
+
+An integrator may charge for equipment, installation, configuration, commissioning, training and maintenance. An integrator may sell or deliver a compatible device containing the unmodified firmware and give the customer the accompanying terms and notices. Each recipient receives permission directly under this license. Continued use does not depend on retaining the integrator.
+
+## Distribution boundaries
+
+You may stage unmodified copies privately for authorized jobs and deliver installed devices as described above. Separate firmware downloads must come from an official channel. You need separate written permission to operate a mirror, distribute loose binaries to others, bundle them for general download, offer modified firmware, sublicense our code or sell a standalone firmware license.
+
+This grant does not include our private source code or a right to modify our proprietary binary. We reserve rights not granted here. Applicable law and separate licenses for third-party and open-source components take priority within their respective scopes. Keep the copyright, license and third-party notices with all permitted copies.
+
+## Companion terms
+
+Read EULA.md with this license. This LICENSE controls the scope of the firmware grant. The web installer’s MIT license applies only to its covered code. Controls and brand assets have their own terms.

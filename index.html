@@ -4,19 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Magic Box Installer · Magic Home</title>
   <link rel="icon" href="hat.png">
   <link rel="stylesheet" href="style.css">
-  <script defer src="check.js"></script>
+  <script type="module" src="check.js"></script>
 </head>
 <body>
   <header><img src="hat.png" width="42" height="42" alt="">Magic Home</header>
   <main>
     <section>
-      <p class="label">USB setup preview</p>
+      <p class="label">Mini · First Ten preview</p>
       <h1>Magic Box<br>Installer</h1>
-      <p class="intro">Install the latest firmware on a blank Mini-compatible board. Connecting restarts the selected board. Leave other controllers unplugged.</p>
+      <p class="intro">Install build 803 on a blank Mini-compatible board or one with recognized Waveshare factory firmware. Connecting restarts the selected board. Leave other controllers unplugged.</p>
+      <div class="result" role="status">
+        <strong id="result">Loading installer…</strong>
+        <p id="hint">JavaScript and Web Serial are required.</p>
+        <progress id="progress" aria-label="Current operation" hidden max="1"></progress>
+      </div>
       <fieldset id="model">
         <legend>Choose your board</legend>
         <label class="option"><input type="radio" id="match" name="board" value="mini" autocomplete="off"><span><strong>Magic Box Mini</strong><small>Waveshare ESP32-S3-Touch-AMOLED-2.16</small></span></label>
@@ -24,11 +29,22 @@
         <label class="option"><input type="radio" name="board" value="remote" disabled><span><strong>Magic Box Remote</strong><small>Under evaluation · No firmware available</small></span></label>
       </fieldset>
       <p id="version" hidden><strong>Current Firmware Version:</strong> 0.0.6-dev · Build 803</p>
-      <div class="result" role="status">
-        <strong id="result">Browser check unavailable</strong>
-        <p id="hint">Enable JavaScript to check Web Serial support.</p>
+      <div id="factory" hidden>
+        <strong>Erase the entire board?</strong>
+        <p id="warning">This permanently deletes the Waveshare demo and all data on the 16 MiB flash. The installer does not create a backup. Disconnect to keep the original firmware.</p>
+        <label for="consent">Type ERASE to confirm</label>
+        <input id="consent" type="text" aria-describedby="warning" autocomplete="off" spellcheck="false" maxlength="5">
       </div>
-      <p class="note">Firmware installation is coming soon. This preview checks your browser only. It cannot access or modify your board.</p>
+      <label id="agreement" hidden>
+        <input type="checkbox" id="accepted" autocomplete="off">
+        <span>I accept the <a href="terms.html#firmware" target="_blank" rel="noopener noreferrer">firmware license and end user agreement ↗</a> for this installation.</span>
+      </label>
+      <div class="actions">
+        <button id="connect" disabled>Connect</button>
+        <button id="install" hidden>Install firmware</button>
+        <button id="cancel" hidden>Disconnect</button>
+      </div>
+      <p class="note">First Ten · 0.0.6-dev · Build 803<br>This preview verifies wireless updates with a laboratory key. Use it only for the pilot. Existing installations require a separate update procedure.</p>
     </section>
     <aside aria-label="Setup requirements">
       <div class="device" aria-hidden="true"><img src="hat.png" alt=""></div>
@@ -39,8 +55,22 @@
         <li>Google Chrome on a computer</li>
       </ul>
       <a class="boards-link" href="boards.html" target="_blank" rel="noopener noreferrer">Compatible boards &amp; where to buy ↗</a>
+      <p class="note">Check the <a href="terms.html#firmware" target="_blank" rel="noopener noreferrer">firmware terms ↗</a> before installation.</p>
     </aside>
   </main>
-  <footer><strong>Already see the welcome screen?</strong> Continue on your Mini, scan its QR code with your phone and connect to Wi-Fi. Then open Magic Home in Home Assistant to adopt it.</footer>
+  <div class="next"><strong>Already see the welcome screen?</strong> Tap <strong>Continuar</strong> on the Mini, scan the QR code and join Wi-Fi. Adopt the Mini in Home Assistant with the Manager package supplied for First Ten. The older v0.0.5 release lacks unified control publishing.</div>
+  <footer>
+    <div class="support">
+      <div><strong>Support Magic Home</strong>
+        <p>Voluntary contributions help us test more boards. They do not unlock features, subscriptions or individual support.</p>
+      </div>
+      <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
+    </div>
+    <nav aria-label="Licenses and verification">
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
+      <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+      <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>
+    </nav>
+  </footer>
 </body>
 </html>

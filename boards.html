@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Compatible boards · Magic Home</title>
   <link rel="icon" href="hat.png">
   <link rel="stylesheet" href="style.css">
@@ -16,12 +16,19 @@
     <h1>Compatible boards</h1>
     <p>Match the full model number before ordering. A matching processor or screen size alone does not guarantee compatibility.</p>
     <article>
-      <p class="label">Mini · Tested hardware</p>
+      <p class="label">Mini · First Ten preview</p>
       <h2>Waveshare ESP32-S3-Touch-AMOLED-2.16</h2>
       <p>2.16-inch AMOLED · 480 × 480 · 16 MiB flash · 8 MiB PSRAM</p>
-      <p>Magic Box Mini has been tested on ESP32-S3 revision 0.2. Confirm the revision with the supplier. The current installer targets blank boards only. A factory demo counts as existing firmware.</p>
-      <p><strong>Public USB installation is pending validation.</strong></p>
-      <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-2.16.htm" rel="noopener noreferrer" target="_blank">View or buy the Mini board at Waveshare ↗</a>
+      <p>Magic Box Mini has been tested on ESP32-S3 revision 0.2. Confirm the revision with the supplier. The installer accepts blank boards and exact Waveshare factory images 20260318 and 20261030. Replacing a factory image requires explicit erase confirmation. Modified demos and configured controllers are blocked.</p>
+      <p><strong>Factory image 20261030 was tested on hardware. Image 20260318 was tested in simulation.</strong></p>
+      <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-2.16.htm" rel="noopener noreferrer" target="_blank">Mini specifications at Waveshare ↗</a>
+      <div class="shopping">
+        <h3>Where to buy</h3>
+        <p>Any supplier is fine. We may earn a commission if you buy through either AliExpress link below.</p>
+        <a rel="sponsored noopener noreferrer" target="_blank" href="https://s.click.aliexpress.com/e/_bRLsnyPe">Mini board on AliExpress ↗</a>
+        <p>BLE beacons let the Mini switch rooms automatically. You can select rooms manually without them.</p>
+        <a rel="sponsored noopener noreferrer" target="_blank" href="https://s.click.aliexpress.com/e/_ca17Anyy">Tested BLE beacons on AliExpress ↗</a>
+      </div>
     </article>
     <article>
       <p class="label">Touch · Under evaluation</p>
@@ -36,5 +43,18 @@
       <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-lcd-3.49.htm" rel="noopener noreferrer" target="_blank">View the Remote board at Waveshare ↗</a>
     </article>
   </main>
+  <footer>
+    <div class="support">
+      <div><strong>Support Magic Home</strong>
+        <p>Voluntary contributions help us test more boards. They do not unlock features, subscriptions or individual support.</p>
+      </div>
+      <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
+    </div>
+    <nav aria-label="Licenses and verification">
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
+      <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+      <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>
+    </nav>
+  </footer>
 </body>
 </html>
