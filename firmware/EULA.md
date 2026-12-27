@@ -26,7 +26,7 @@ The separately licensed Premium controls retain their deployed functionality whe
 
 ## 5. Safety and support
 
-Verify that each control targets the intended equipment. Keep a manual way to operate it. Do not rely on the firmware as the sole safeguard for life safety, emergency response or equipment protection. The First Ten pilot uses Mini build 803 with a laboratory key for verifying wireless updates. Use it only for the pilot. A preview build may have incomplete features. Check the release notes before deploying it for a client.
+Verify that each control targets the intended equipment. Keep a manual way to operate it. Do not rely on the firmware as the sole safeguard for life safety, emergency response or equipment protection. The Initial Boot pilot uses Mini build 803 with a laboratory key for verifying wireless updates. Use it only for the pilot. A preview build may have incomplete features. Check the release notes before deploying it for a client.
 
 This agreement provides no separate promise of a support period, response time or permanent download service. Any express support contract, warranty and mandatory consumer rights remain in effect.
 
