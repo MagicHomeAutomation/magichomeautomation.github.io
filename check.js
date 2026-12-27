@@ -14,6 +14,8 @@ function updateAction() {
 let current, files, driver, phase;
 function view(state, title, message) {
   phase = state;
+  const journey = el("journey");
+  if (journey) journey.hidden = state !== "done";
   el("result").textContent = title;
   el("hint").textContent = message;
   el("progress").hidden = !["checking","writing"].includes(state);
@@ -128,7 +130,7 @@ install.onclick = async () => {
   }
   const rebooted = await close(s,true);
   view("done","Flash verified",(rebooted ? "Restart requested. " : "Reconnect USB to restart. ") +
-    "Check for the welcome screen. Tap Continuar, scan the QR code and join Wi-Fi. Then adopt the Mini in Magic Home.");
+    "When the welcome screen appears, install Magic Automation Manager (MAM) in Home Assistant. Then connect and adopt your Mini.");
 };
 navigator.serial?.addEventListener("disconnect",event => {
   if (current?.port === event.target && phase === "review") {

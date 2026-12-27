@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Setup guide · Magic Home</title>
+  <link rel="icon" href="hat.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><img src="hat.png" width="42" height="42" alt="">Magic Home</header>
+  <main class="catalog">
+    <a href="./">← Back to installer</a>
+    <h1>Set up your Mini</h1>
+    <p class="label">Initial Boot · Build 803</p>
+    <p>Start with one room and a light you can already control in Home Assistant. Assign the light to that room. You can select rooms manually without beacons.</p>
+    <article id="install">
+      <h2>1. Install Magic Automation Manager</h2>
+      <p>Use the Manager ZIP supplied by your pilot coordinator for Mini build 803. The download is private. If you need the ZIP or already have another version installed, check with your coordinator before proceeding.</p>
+      <ol>
+        <li>Sign in to Home Assistant as an administrator and make a backup. Extract the ZIP on your computer.</li>
+        <li>Open the Home Assistant configuration folder containing <code>configuration.yaml</code>. Create <code>custom_components</code> there if needed.</li>
+        <li>Copy the entire <code>magic_automation_manager</code> folder into <code>custom_components</code>. Check that <code>manifest.json</code> is directly inside <code>magic_automation_manager</code>.</li>
+        <li>Check the configuration and restart Home Assistant. Go to <strong>Settings → Devices &amp; services → Add integration</strong>. Search for <strong>Magic Automation Manager</strong> and complete setup.</li>
+        <li>Open <strong>Magic Home → Areas</strong> and check that your room and light appear.</li>
+      </ol>
+    </article>
+    <article><h2>2. Connect to Wi-Fi</h2>
+      <p>Tap the button on the welcome screen. Scan the QR code with your phone and join the temporary network, even if it has no internet access. Select your home’s 2.4 GHz Wi-Fi network and enter its password. If the portal does not open, visit <a href="http://172.16.0.1/">http://172.16.0.1/</a> on your phone while connected to the Mini.</p>
+    </article>
+    <article><h2>3. Adopt your Mini</h2><p>In Home Assistant, open <strong>Magic Home → Magic Boxes</strong>. Match the name on the Mini and choose <strong>Adopt</strong>. Wait for the Mini to come online.</p></article>
+    <article><h2>4. Publish a control</h2><p>Expand your Mini and choose <strong>Configure</strong>. Expand the room, select your light and choose <strong>Publish</strong>. Wait for confirmation.</p></article>
+    <article><h2>5. Try it out</h2><p>Swipe sideways to select the room. If it has multiple controls, press <strong>KEY3</strong> to find the light. Tap the power button and check that the light and its Home Assistant state change together.</p></article>
+  </main>
+  <footer>
+    <div class="support">
+      <div><strong>Support Magic Home</strong>
+        <p>Voluntary contributions help us test more boards. They do not unlock features, subscriptions or individual support.</p>
+      </div>
+      <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
+    </div>
+    <nav aria-label="Licenses and verification">
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
+      <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+      <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>
+    </nav>
+  </footer>
+</body>
+</html>
