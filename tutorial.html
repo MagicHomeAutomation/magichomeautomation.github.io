@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Magic Box Mini · Two-room tutorial</title>
+  <link rel="icon" href="hat.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+  <header><img src="hat.png" width="42" height="42" alt="">Magic Home</header>
+
+<main class="catalog tutorial" id="top"><a href="./">← USB installer</a> · <a href="guide.html">Quick start</a><p class="label">Initial Boot · Build 803</p>
+<h1>Magic Box Mini: Build a Home Assistant Remote That Knows Which Room It’s In</h1><nav aria-label="Tutorial sections"><a href="#story">The idea</a><a href="#supplies">Materials</a><a href="#areas">Rooms</a><a href="#manager">Install MAM</a><a href="#firmware">Flash the Mini</a><a href="#controls">Test controls</a><a href="#beacons">iBeacons</a><a href="#walk">Victory walk</a><a href="#next">What’s next</a></nav>
+<article id="story"><h2>1. Introduction</h2>
+<p>I wanted an air conditioner remote for my son’s bedroom. Somewhere along the way, I started wondering why I needed a different remote for every room. What if the same remote could figure out where I was?</p>
+<p>In my prototype demo, I set the first AC to 22°C and walked across the hall. Before I touched the screen again, the room name changed and the temperature jumped to 23°C. That was the setting on the second AC. The first AC was still set to 22°C.</p>
+<div class="walk"><div>First bedroom<strong>22°C</strong></div><span aria-hidden="true">→</span><div>Second bedroom<strong>23°C</strong></div></div>
+<p>Someone who saw the demo asked me what kind of sorcery that was. So I called it Magic Box.</p>
+<p>Magic Box Mini is a handheld touchscreen remote for Home Assistant. Here’s the trick. A Bluetooth beacon in each room broadcasts an ID. The Mini compares the signals it hears with a room list stored on the handheld. Home Assistant handles the actual commands over your local network. Walking into a room changes the screen. You still decide when to turn something on.</p>
+<p>We’ll set up a bedside lamp and an air conditioner, try them by hand, then teach the remote to switch rooms on its own. If your devices already work in Home Assistant, you can do this without programming or editing YAML.</p>
+</article>
+<article id="supplies"><h2>2. Bill of Materials</h2>
+<p><strong>What you’ll need at home</strong></p>
+<ul><li><strong>Home Assistant</strong> with administrator access, a current backup and <strong>Settings → Marketplace</strong>. I tested this with Core 2026.12.3. Starting from scratch? <a href="https://www.home-assistant.io/installation/">Install Home Assistant</a> first.</li><li><strong>Private 2.4 GHz Wi-Fi</strong> on the same IPv4 subnet as Home Assistant. The Home Assistant server can use Ethernet.</li><li><strong>One lamp and one air conditioner</strong> already controllable in Home Assistant. I use SmartIR with a <strong>Broadlink RM4</strong> to send infrared commands to the AC. <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/02-preparation.md#example-with-a-broadlink-rm4-and-smartir">See the RM4 setup example</a>. If your existing integration provides a climate entity with cooling and off, you can use it instead. To recreate the two-AC demo, add a second compatible AC.</li><li><strong>One computer with desktop Chrome</strong>, a USB data cable and a phone with a QR scanner. For the walk, use a charged Mini or a USB power bank.</li></ul>
+<p><strong>Hardware for the remote and room detection</strong></p>
+<p>The two AliExpress links below are affiliate links. I may earn a commission if you buy through them. You can buy the same hardware elsewhere.</p>
+<ul><li><strong>1 × Waveshare ESP32-S3-Touch-AMOLED-2.16</strong>, 16 MiB flash. <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-2.16.htm">Check the exact model at Waveshare</a> · <a href="https://s.click.aliexpress.com/e/_bRLsnyPe" rel="sponsored noopener noreferrer">Mini board on AliExpress</a>. Other screen sizes need different firmware.</li><li><strong>2 × programmable iBeacons</strong>, one per room, with batteries and the manufacturer’s setup app. I used two BP104D beacons. <a href="https://s.click.aliexpress.com/e/_ca17Anyy" rel="sponsored noopener noreferrer">Beacons I tested on AliExpress</a>. You can finish step 6 without them.</li></ul>
+<p><strong>Software for this build</strong></p>
+<p>I built this Initial Boot pilot with <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/tag/v0.0.6">Magic Automation Manager v0.0.6</a> and <a href="./">Mini firmware build 803</a>. The Mini reports 0.0.6-dev and uses a lab key for updates. Use this version in a test setup. The setup illustrations use sample rooms and build 803 has Portuguese labels.</p>
+</article>
+<article id="areas"><h2>3. Assign Each Device to the Right Room</h2>
+<ol start="1"><li>Open <strong>Settings → Areas, labels &amp; zones</strong> in Home Assistant. Pick two existing areas or create them. I’ll use <strong>Guest room</strong> and <strong>Study</strong>.</li><li>Open <strong>Settings → Devices &amp; services → Entities</strong>. Find the bedside lamp, open its settings, choose <strong>Guest room</strong> as its area and save. Pick a single light or a switch you know operates that lamp. Groups and unavailable entities won’t appear in the Mini’s control list.</li><li>Repeat for the AC’s <strong>climate</strong> entity. Assign it to <strong>Study</strong> if that’s where it is. If you also have a Guest room AC, assign it to <strong>Guest room</strong>. Always use the actual locations in your home.</li><li>Write down the entity IDs. Examples include <strong>light.bedside</strong> and <strong>climate.study</strong>. Toggle the lamp in Home Assistant and restore its original state. With the AC already cooling, change the target by one step and change it back.</li></ol>
+<p class="result"><strong>Check before moving on.</strong> Each command should reach only the intended device. If you have both devices in one room, you can still use an empty second room for the walk in step 8.</p>
+</article>
+<article id="manager"><h2>4. Install Magic Automation Manager (MAM)</h2>
+<p>I wanted setup to feel like adopting a UniFi device. The Manager is where you’ll find your Mini and choose what it can control.</p>
+<ol start="1"><li>In Home Assistant, open <strong>Settings → Marketplace → Add from link</strong>. Review the community notice. If it takes you back to the catalog, open <strong>Add from link</strong> again.</li><li>Paste this repository address and select <strong>Add</strong>.</li></ol>
+<p><a href="https://github.com/mraquino007/magic-automation-manager-ha-release">https://github.com/mraquino007/magic-automation-manager-ha-release</a></p>
+<ol start="3"><li>If prompted, enter the temporary code at <a href="https://github.com/login/device">github.com/login/device</a>, review the permissions and authorize Marketplace. Return to Home Assistant.</li><li>Under <strong>Explore</strong>, search for <strong>Magic Automation Manager</strong> by <strong>mraquino007</strong>. Select <strong>v0.0.6</strong>, choose <strong>Install</strong> and confirm. When setup opens, select <strong>Submit → Finish</strong>.</li><li>Open <strong>Magic Home → Areas → View lighting by area</strong>. Find your lamp in the correct area. Return to <strong>Areas</strong> and expand the AC’s room to check its climate entity.</li></ol>
+<p>Missing Marketplace? Follow the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/03-installation.md#32-manual-installation">manual ZIP installation</a> and return here when Magic Home appears.</p>
+<p class="result"><strong>Check before moving on.</strong> Both rooms should appear under <strong>Magic Home → Areas</strong>. An empty <strong>Magic Boxes</strong> list is normal at this point.</p>
+</article>
+<article id="firmware"><h2>5. Install the Firmware on the Mini</h2>
+<p>Unplug other controllers. Connect the Waveshare board with the USB data cable. Open the <a href="./">Magic Box installer</a> in desktop Chrome. Select <strong>Magic Box Mini → Connect</strong> and choose the Espressif port. Connecting restarts the board.</p>
+<p>Read the firmware terms and accept them if you agree. Let the installer finish checking the board.</p>
+<ul><li><strong>Blank flash confirmed</strong> — Choose <strong>Install firmware</strong>.</li><li><strong>Waveshare factory firmware</strong> — Continuing permanently erases the factory demo and all other data. The installer makes no backup. Only if you’re ready to lose that data, type <strong>ERASE</strong> and choose <strong>Erase and install Mini 803</strong>.</li><li><strong>Existing or unknown data found</strong> — Stop. If your Mini already shows the welcome screen, skip flashing. Leave any previously adopted Mini with its current owner.</li></ul>
+<p>Keep the USB cable connected until Chrome says <strong>Flash verified</strong> and the welcome screen appears. If the cable comes loose, keep the same tab open, reconnect and use <strong>Retry installation</strong> only if Chrome recognizes the interrupted installation.</p>
+<figure><img loading="lazy" src="tutorial/welcome.png" alt="The welcome screen. Continuar means Continue."><figcaption>The welcome screen. Continuar means Continue.</figcaption></figure>
+<p class="result"><strong>Check before moving on.</strong> Look for the hat and <strong>Continuar</strong>. If the screen already says <strong>Aguardando adoção</strong>, skip Wi-Fi setup and go straight to adoption.</p>
+</article>
+<article id="controls"><h2>6. Configure the Remote and Test It</h2>
+<p><strong>Join Wi-Fi and adopt the Mini</strong></p>
+<p>Tap <strong>Continuar</strong>. Scan the QR code with your phone and join the temporary Wi-Fi network. Stay connected even if your phone warns you there’s no internet. Keep that QR code private.</p>
+<p>Choose your home’s 2.4 GHz network in the portal and enter its password. If the portal doesn’t open, visit <a href="http://172.16.0.1/">the Mini’s setup page</a> while your phone is still connected to the temporary network.</p>
+<figure><img loading="lazy" src="tutorial/connected.png" alt="Aguardando adoção means Waiting for adoption. Note the name above it."><figcaption>Aguardando adoção means Waiting for adoption. Note the name above it.</figcaption></figure>
+<p>Open <strong>Magic Home → Magic Boxes</strong>. Match the name on your screen, select <strong>Adopt</strong> and wait for <strong>Adopted · Online</strong>.</p>
+<figure><img loading="lazy" src="tutorial/adopt.png" alt="An available Mini in Home Assistant. Choose the device matching your own screen."><figcaption>An available Mini in Home Assistant. Choose the device matching your own screen.</figcaption></figure>
+<p>I lost time here because my Mini and Home Assistant were on different subnets. Even with discovery forwarded between networks, this version requires the same subnet. While waiting for adoption, hold <strong>Aguardando adoção</strong> for three seconds and release to choose Wi-Fi again.</p>
+<p><strong>Publish your first controls</strong></p>
+<ol start="1"><li>Open <strong>Magic Boxes</strong>, expand the adopted Mini and choose <strong>Configure</strong>.</li><li>Expand <strong>Guest room</strong> and select your lamp. Expand <strong>Study</strong> and select your AC. If there’s also a Guest room AC, you can select it alongside the lamp. Check the IDs against your notes.</li><li>Review the full selection. <strong>Publish replaces this Mini’s previous selection.</strong> Choose <strong>Publish</strong> once and keep the Mini powered while it restarts. Wait for <strong>Published and synchronized</strong> in MAM. Compare <strong>Applied revision</strong> and <strong>Manager revision</strong>. Both should show the new number.</li></ol>
+<figure><img loading="lazy" src="tutorial/publish.png" alt="Example with two devices in one room. Your list follows the areas you assigned in step 3."><figcaption>Example with two devices in one room. Your list follows the areas you assigned in step 3.</figcaption></figure>
+<p>On my first test, the Manager reported <strong>Previous controls restored</strong>. Once the pending operation had ended, I refreshed, checked the selection again and published once more. Both revisions matched on the second attempt.</p>
+<p><strong>Test the controls manually</strong></p>
+<p>Tap once to wake the Mini. Swipe left or right on the main screen to choose a room. If you published several controls in one room, press <strong>KEY3</strong> or tap the control name to cycle through them.</p>
+<figure><img loading="lazy" src="tutorial/shared-lamp.png" alt="The lamp is off. Ligar means Turn on."><figcaption>The lamp is off. Ligar means Turn on.</figcaption></figure>
+<p>In the lamp’s room, start with the light off. Tap <strong>Ligar</strong> and check the lamp and Home Assistant. Turn it off from Home Assistant. The Mini should offer <strong>Ligar</strong> again.</p>
+<figure><img loading="lazy" src="tutorial/automatic.png" alt="An example cooling screen. Resfriando means Cooling and Desligar means Turn off."><figcaption>An example cooling screen. Resfriando means Cooling and Desligar means Turn off.</figcaption></figure>
+<p>Select the AC’s room. With cooling active, change the target by one step. Check the correct AC and restore the original setting. The timer in the prototype requires a separate Home Assistant timer and shutdown automation.</p>
+<p class="result"><strong>Check before moving on.</strong> The Mini and Home Assistant should agree on the lamp state and AC target. If you want manual room selection only, you’re done.</p>
+</article>
+<article id="beacons"><h2>7. Configure the iBeacons</h2>
+<p>I used two BP104D beacons (version 5.5.2). The first time I checked the settings, I saw an iBeacon UUID right at the top of the list. The catch? <strong>Slot 1 was switched off on both beacons.</strong> Scroll down and look for the green <strong>Enabled</strong> switch inside the iBeacon slot you intend to use.</p>
+<h3>Copy your installation UUID</h3>
+<p>In <strong>Magic Home → Magic Boxes → Installation UUID</strong>, choose <strong>Copy without hyphens</strong> for the BP104D app. The field takes 32 hexadecimal characters. Use the same installation UUID on both beacons. If your installation already has working beacons, keep its existing UUID.</p>
+<h3>Program one beacon at a time</h3>
+<ol start="1"><li>Connect to the first beacon in its setup app. Give it a recognizable name, such as <strong>Guest room</strong>, and label the physical beacon to match.</li><li>Scroll to <strong>Beacon Slot</strong>. Find the iBeacon entry you want to use or tap <strong>Add +</strong> and choose <strong>iBeacon</strong>. The slot number is just the position in this list.</li><li>Paste your UUID. Set <strong>Major</strong> to <strong>1</strong> and <strong>Minor</strong> to <strong>1</strong>. Turn on <strong>Enabled</strong> within that entry and tap <strong>Save</strong>.</li><li>Repeat on the second beacon for <strong>Study</strong>, keeping the UUID and Major the same and changing <strong>Minor</strong> to <strong>2</strong>. Save again.</li></ol>
+<p>Here are the settings from my two beacons, using the room names from this tutorial. Your active slots can have different numbers.</p>
+<table><caption>BP104D example settings</caption><thead><tr><th scope="col">BP104D setting</th><th scope="col">Guest room</th><th scope="col">Study</th></tr></thead><tbody><tr><th scope="row">Active iBeacon slot</th><td>3</td><td>4</td></tr><tr><th scope="row">UUID</th><td>Your MAM UUID</td><td>Same UUID</td></tr><tr><th scope="row">Major</th><td>1</td><td>1</td></tr><tr><th scope="row">Minor</th><td>1</td><td>2</td></tr><tr><th scope="row">Enabled</th><td>On</td><td>On</td></tr><tr><th scope="row">Interval</th><td>200 ms</td><td>200 ms</td></tr><tr><th scope="row">TxPower</th><td>−10</td><td>−19.5</td></tr><tr><th scope="row">RSSI at 1 m</th><td>−59</td><td>−59</td></tr></tbody></table>
+<p><strong>Why two power settings?</strong> I tuned each room separately. The Study beacon uses the lower transmit power. Treat these as examples for my floor plan. Leave <strong>RSSI at 1 m</strong> at its calibrated value and use <strong>TxPower</strong> to adjust coverage during the walk.</p>
+<h3>Match the broadcasts to Home Assistant</h3>
+<p>Scan each beacon with a Bluetooth scanner that displays iBeacon data. Check the UUID, Major and Minor it actually broadcasts. One of mine was sending the wrong UUID. Adjusting its power would never have fixed it.</p>
+<p>Open <strong>Magic Home → Areas</strong>. Expand <strong>Guest room</strong>, choose <strong>Add beacon</strong>, confirm the UUID, enter Major <strong>1</strong> and Minor <strong>1</strong>, then save. Repeat for <strong>Study</strong> with Major <strong>1</strong> and Minor <strong>2</strong>. Place each beacon well inside its room, away from shared doorways and large metal objects.</p>
+<p class="result"><strong>Check before moving on.</strong> The two rooms in MAM should match the two broadcasts. If you see Minor 3 and 4 in MAM for this example, check whether you accidentally entered the slot numbers. The Mini will receive the new room assignments when you publish in step 8.</p>
+</article>
+<article id="walk"><h2>8. Publish Again and Take the Victory Walk</h2>
+<ol start="1"><li>Return to <strong>Magic Home → Magic Boxes → Configure</strong>. Keep the controls you tested selected. For a mapped room without a device, check <strong>Include room for beacon navigation</strong>.</li><li>Choose <strong>Publish</strong> again to send the beacon assignments to the Mini. Wait until both revisions match the new number. Saving the beacons in MAM alone won’t update the handheld.</li><li>From the main control screen, swipe down to return to <strong>AUTO</strong>. <strong>Localizando</strong> means the Mini is still working out which room it’s in.</li><li>Start in the Guest room and check the name on the display. Walk into the Study without touching the screen. Pause, check the name and walk back.</li></ol>
+<p class="result"><strong>Success looks like this.</strong> Guest room → Study → Guest room. With our example, the lamp gives way to the AC controls and comes back on the return trip. Neither device changes state just because you walked across the hall.</p>
+<p>The Mini waits for a clear change in signal. It may keep the previous room on screen at the doorway. If one room wins everywhere, move that beacon farther inside its room or lower its transmit power one step. Repeat the same walk after each change.</p>
+</article>
+<article id="next"><h2>What’s Next for Magic Box?</h2>
+<p>I started with one AC in my son’s room. Now I can pick which lights and air conditioners each Mini controls, publish the selection from Home Assistant and carry the same remote between rooms.</p>
+<p>Next I’m translating the Mini’s screens and Wi-Fi setup into English and updating the illustrated guide to match. I also want to see how the room detection behaves in homes with different layouts. My hallway is just one test case.</p>
+<p>If you try the walk, tell me which two rooms you chose, where the display switched and whether it switched back in the same spot. What would you want to control next?</p>
+<p><a href="guide.html">Illustrated setup guide</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
+</article><a href="#top">Back to top ↑</a></main><footer>
+    <div class="support">
+      <div><strong>Support Magic Home</strong>
+        <p>Voluntary contributions help us test more boards. They do not unlock features, subscriptions or individual support.</p>
+      </div>
+      <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
+    </div>
+    <nav aria-label="Licenses and verification">
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
+      <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
+      <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>
+    </nav>
+  </footer>
+</body>
+</html>

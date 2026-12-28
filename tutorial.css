@@ -1,0 +1,19 @@
+main.tutorial { margin: auto; padding-top: 0 }
+.tutorial .label { margin-top: 28px }
+.tutorial nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px }
+.tutorial nav a { background:#ede7fa; color:#482280; border-radius:20px; padding:6px 14px; font-size:15px; text-decoration:none }
+.tutorial nav a:hover { text-decoration:underline }
+.tutorial h2 { font-size:clamp(24px,4vw,32px); line-height:1.2 }
+.tutorial h3 { margin:26px 0 6px }
+.tutorial figure { margin:24px auto; text-align:center }
+.tutorial img { max-width:100%; max-height:360px; border-radius:14px }
+.tutorial figcaption { font-size:15px; color:#54496a }
+.tutorial table { width:100%; border-collapse:collapse; font-size:clamp(14px,2vw,17px); table-layout:fixed }
+.tutorial caption { padding:10px; font-weight:bold }
+.tutorial th,.tutorial td { text-align:left; padding:8px; border-bottom:1px solid #ded6ef }
+.tutorial thead { background:#402477; color:white }
+.tutorial tbody tr:nth-child(even) { background:#f0ecfc }
+.tutorial .walk { display:grid; grid-template-columns:1fr auto 1fr; gap:3%; align-items:center; text-align:center; color:#6334b9 }
+.walk div { background:#181426; color:#eee8ff; padding:18px 6px; border-radius:18px; font-size:clamp(14px,2vw,17px) }
+.walk strong { display:block; color:#72dcff; font-size:clamp(32px,6vw,56px); line-height:1.35 }
+.walk span { font-size:28px }
