@@ -41,11 +41,11 @@ export async function identify(loader, info) {
 async function identity(loader) {
   const mac = (await loader.chip.readMac(loader)).toLowerCase();
   requireCheck(/^([a-f0-9]{2}:){5}[a-f0-9]{2}$/.test(mac) && !/^(00:){5}00$|^(ff:){5}ff$/.test(mac), "Unknown device identity.");
-  return sha(new TextEncoder().encode("mini-803:"+mac));
+  return sha(new TextEncoder().encode("mini-1002:"+mac));
 }
 
 export function installer(loader, files, storage, progress) {
-  const key = "magic-home.partial.803";
+  const key = "magic-home.partial.1002";
   let review, started = false;
   async function inspect() {
     await validate(files);

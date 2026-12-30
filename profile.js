@@ -1,12 +1,12 @@
-// Qualified boot chain from 007A and exact slot A candidate from 008.
+// Qualified boot chain from 007A and exact slot A candidate from Sprint 010.
 // The initial OTA selector remains erased. ESP-IDF initializes it on first boot.
 export const size = 0x1000000;
-export const end = 0x225000;
+export const end = 0x226000;
 export const blank = "d5929b7a5ad99f511fc83d7d0b48b85f";
-export const tail = "bec7fdac94bd5b81a24d658cc4b70ed8";
-export const complete = "65b52a3d61baa1df1dbc321e8b8119ad";
+export const tail = "f76fc6ac705085df15bfd82e15ef2167";
+export const complete = "0b50f260c841a5a377ccb7079cdcd23b";
 export const parts = [
-  ["application", 0x10000, 2180896, "4e5eaa524a7fd6f8800fa912111a3917f09ffdb6a179dfab93819b90ac8f4dcc"],
+  ["application", 0x10000, 2184384, "912cf8d63c6e2f1855658ee2566dadb1ee23b611804c7fb73e787f714581255e"],
   ["partitions", 0x8000, 3072, "2c2a8d1ce12cd99a90977b45e8f5a7db8d684a9c4a172bf5327b22b236fd5f1a"],
   ["bootloader", 0, 22096, "d686caad2136760e9ec62345a5f35d4ea3f96192d21f43eaa4e510c8c8b21f44"]
 ];

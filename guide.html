@@ -14,8 +14,8 @@
   <main class="catalog">
     <a href="./">← Back to installer</a>
     <h1>Set up your Mini</h1>
-    <p class="label">Initial Boot · Build 803</p>
-    <p>Bring one room and one light to a handheld controller. You can select rooms manually without beacons. This pilot pairs Manager v0.0.6 with Mini 0.0.6-dev (803), which uses a lab key for firmware updates.</p>
+    <p class="label">Initial Boot · Build 1002</p>
+    <p>Bring one room and one light to a handheld controller. You can select rooms manually without beacons. This pilot pairs Manager v0.0.7 with Mini 0.0.6-dev (1002), which uses a lab key for firmware updates.</p>
     <p>Start with <a href="https://www.home-assistant.io/installation/">Home Assistant</a> and a working light assigned to a room. No lamp yet? Try the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/virtual-light.md">optional virtual light</a> we used on a clean Home Assistant installation.</p>
     <p><a href="tutorial.html">Full two-room tutorial with SmartIR and iBeacons →</a></p>
     <article id="board">
@@ -24,7 +24,7 @@
       <ol>
         <li>Check the exact model, <a href="boards.html">Waveshare ESP32-S3-Touch-AMOLED-2.16</a>. Use a USB data cable and desktop Chrome. Unplug other controllers.</li>
         <li>Open the <a href="./" target="_blank" rel="noopener noreferrer">USB installer ↗</a>. Select <strong>Magic Box Mini → Connect</strong> and choose the Espressif port. Connecting restarts the board.</li>
-        <li>Read and accept the firmware terms if you agree. For blank flash, choose <strong>Install firmware</strong>. For recognized Waveshare factory firmware, proceeding permanently erases all data without a backup. Only if you agree, type <strong>ERASE</strong> and select <strong>Erase and install Mini 803</strong>. Stop if existing or unknown data is detected.</li>
+        <li>Read and accept the firmware terms if you agree. For blank flash, choose <strong>Install firmware</strong>. For recognized Waveshare factory firmware, proceeding permanently erases all data without a backup. Only if you agree, type <strong>ERASE</strong> and select <strong>Erase and install Mini 1002</strong>. Stop if existing or unknown data is detected.</li>
         <li>Keep the cable connected until <strong>Flash verified</strong> and the welcome screen appear. If interrupted, keep the same tab open, reconnect and use <strong>Retry installation</strong> only when the installer recognizes the interrupted write.</li>
       </ol>
     </article>
@@ -35,17 +35,17 @@
         <li>Open <strong>Settings → Marketplace → Add from link</strong>. Review the community warning. Open <strong>Add from link</strong> again if needed.</li>
         <li>Paste the repository address below and select <strong>Add</strong>.<p><code>https://github.com/mraquino007/magic-automation-manager-ha-release</code></p></li>
         <li>If prompted, enter the temporary code at <a href="https://github.com/login/device" target="_blank" rel="noopener noreferrer">github.com/login/device</a>. Review the permissions and authorize Marketplace. Return to Home Assistant.</li>
-        <li>Find <strong>Magic Automation Manager</strong> by <strong>mraquino007</strong>. Choose <strong>v0.0.6</strong>, select <strong>Install</strong> and confirm. Select <strong>Submit → Finish</strong> when setup opens.</li>
+        <li>Find <strong>Magic Automation Manager</strong> by <strong>mraquino007</strong>. Choose <strong>v0.0.7</strong>, select <strong>Install</strong> and confirm. Select <strong>Submit → Finish</strong> when setup opens.</li>
         <li>Open <strong>Magic Home → Areas</strong> and check your rooms. Use <strong>View lighting by area</strong> to check your light.</li>
       </ol>
       <p><a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/03-installation.md" target="_blank" rel="noopener noreferrer">Installation guide and manual ZIP option ↗</a></p>
     </article>
     <article id="connect"><h2>2. Connect to Wi-Fi</h2>
-      <p>Tap <strong>Continuar</strong> (Continue) on the welcome screen. Build 803 uses Portuguese labels. Scan the QR code with your phone and join the temporary network, even if it has no internet access. Select a 2.4 GHz Wi-Fi network on the same IPv4 subnet as Home Assistant and enter its password. If the portal does not open, visit <a href="http://172.16.0.1/">http://172.16.0.1/</a> on your phone while connected to the Mini.</p>
+      <p>Tap <strong>Continue</strong> on the welcome screen. Already using 803? Keep your installation. Its welcome button is <strong>Continuar</strong> and its waiting screen reads <strong>Aguardando adoção</strong>. Scan the QR code with your phone and join the temporary network, even if it has no internet access. Select a 2.4 GHz Wi-Fi network on the same IPv4 subnet as Home Assistant and enter its password. If the portal does not open, visit <a href="http://172.16.0.1/">http://172.16.0.1/</a> on your phone while connected to the Mini.</p>
     </article>
-    <article><h2>3. Adopt your Mini</h2><p>In Home Assistant, open <strong>Magic Home → Magic Boxes</strong>. When the Mini shows <strong>Aguardando adoção</strong> (Waiting for adoption), match the name on the Mini and choose <strong>Adopt</strong>. Wait for the Mini to come online.</p></article>
+    <article><h2>3. Adopt your Mini</h2><p>In Home Assistant, open <strong>Magic Home → Magic Boxes</strong>. When the Mini shows <strong>Awaiting adoption</strong>, match the name on the Mini and choose <strong>Adopt</strong>. Wait for the Mini to come online.</p></article>
     <article><h2>4. Publish a control</h2><p>Expand your Mini and choose <strong>Configure</strong>. Expand the room and select your light. Review the full selection because publishing replaces permissions on this Mini. Choose <strong>Publish</strong> once. Keep the Mini powered until <strong>Applied revision</strong> and <strong>Manager revision</strong> match the new revision. If the previous controls were restored, refresh and review the selection before retrying.</p></article>
-    <article><h2>5. Try it out</h2><p>Tap once to wake the screen. Swipe sideways for manual room selection. If it has multiple controls, press <strong>KEY3</strong> to find the light. Tap <strong>Ligar</strong> (turn on) or <strong>Desligar</strong> (turn off). Check the change in Home Assistant and on the Mini. Restore the initial state.</p></article>
+    <article><h2>5. Try it out</h2><p>Tap once to wake the screen. Swipe sideways for manual room selection. If it has multiple controls, press <strong>KEY3</strong> to find the light. Tap <strong>ON</strong> (turn on) or <strong>OFF</strong> (turn off). Check the change in Home Assistant and on the Mini. Restore the initial state.</p></article>
     <p><a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/README.md">Illustrated manual</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/main/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
   </main>
   <footer>

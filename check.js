@@ -92,14 +92,14 @@ connect.onclick = async () => {
     const retry = await s.job.review();
     if (current !== s) return;
     if (s.job.factoryVersion) {
-      install.textContent = "Erase and install Mini 803";
+      install.textContent = "Erase and install Mini 1002";
       view("review","Waveshare factory firmware · " + s.job.factoryVersion,
-        "Waveshare ESP32-S3-Touch-AMOLED-2.16 · Replace the verified factory image with Magic Box Mini 0.0.6-dev, build 803.");
+        "Waveshare ESP32-S3-Touch-AMOLED-2.16 · Replace the verified factory image with Magic Box Mini 0.0.6-dev, build 1002.");
       return;
     }
     install.textContent = retry ? "Retry installation" : "Install firmware";
     view("review",retry ? "Interrupted installation found" : "Blank flash confirmed",
-      "ESP32-S3 v0.2 · 16 MiB flash · 8 MiB PSRAM. Install Mini 803 on the board you confirmed? Keep power connected until verification ends.");
+      "ESP32-S3 v0.2 · 16 MiB flash · 8 MiB PSRAM. Install Mini 1002 on the board you confirmed? Keep power connected until verification ends.");
   } catch (e) {
     if (s && current !== s) return;
     await close(s,true);
@@ -119,7 +119,7 @@ install.onclick = async () => {
   const s = current;
   const confirmation = consent.value;
   if (s.job.factoryVersion && confirmation !== "ERASE") return;
-  view("writing","Installing Mini 803","Keep USB connected and this tab open. Each step has its own progress bar.");
+  view("writing","Installing Mini 1002","Keep USB connected and this tab open. Each step has its own progress bar.");
   try {
     await s.job.write(true,confirmation);
   } catch (e) {

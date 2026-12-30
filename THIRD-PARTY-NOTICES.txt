@@ -1,4 +1,4 @@
-Magic Box Mini 803 | Third-party notices
+Magic Box Mini 1002 | Third-party notices
 
 Includes notices for bundled software and build dependencies. Inclusion does not imply every optional library was linked. These terms apply to the respective third-party materials.
 

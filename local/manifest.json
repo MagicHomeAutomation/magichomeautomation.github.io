@@ -1,7 +1,7 @@
 {
   "product": "Magic Box Mini",
   "version": "0.0.6-dev",
-  "build": 803,
+  "build": 1002,
   "channel": "engineering preview",
   "board": "Waveshare ESP32-S3-Touch-AMOLED-2.16",
   "chip": "ESP32-S3 revision 0.2",
@@ -9,7 +9,7 @@
   "psramMiB": 8,
   "otaTrust": "laboratory",
   "publicKeyPemSHA256": "32b2bc23cdf749c4749f34f6d7b774adb6a9e8cdb8ff1069e055061c766673b6",
-  "blankInstallSHA256": "450152cd413578196dee2c1c530c7a3481997e670835e383330182e65be9ed5d",
+  "blankInstallSHA256": "174f751902f354c0ba3238da2d2213e1d264a75a1f0abc40e44c45d7a70a6163",
   "parts": [
     {
       "file": "bootloader.bin",
@@ -26,8 +26,8 @@
     {
       "file": "application.bin",
       "offset": "0x10000",
-      "bytes": 2180896,
-      "sha256": "4e5eaa524a7fd6f8800fa912111a3917f09ffdb6a179dfab93819b90ac8f4dcc"
+      "bytes": 2184384,
+      "sha256": "912cf8d63c6e2f1855658ee2566dadb1ee23b611804c7fb73e787f714581255e"
     }
   ]
 }
