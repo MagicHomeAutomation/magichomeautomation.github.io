@@ -1,21 +1,22 @@
 {
   "product": "Magic Box Mini",
-  "version": "0.0.6-dev",
-  "build": 1002,
-  "channel": "engineering preview",
+  "release": "v1.0.0-rc.3",
+  "version": "1.0.0",
+  "build": 1501,
+  "channel": "release-candidate",
   "board": "Waveshare ESP32-S3-Touch-AMOLED-2.16",
   "chip": "ESP32-S3 revision 0.2",
   "flashMiB": 16,
   "psramMiB": 8,
-  "otaTrust": "laboratory",
-  "publicKeyPemSHA256": "32b2bc23cdf749c4749f34f6d7b774adb6a9e8cdb8ff1069e055061c766673b6",
-  "blankInstallSHA256": "174f751902f354c0ba3238da2d2213e1d264a75a1f0abc40e44c45d7a70a6163",
+  "otaTrust": "production",
+  "publicKeyPemSHA256": "6af436db892a2ea3630f0a881f1d0f9ec2553f5c3328bf52260a4197ca5f5714",
+  "blankInstallSHA256": "332d9a7a12253dc52293d2d6457c23fb847c58bfbaf8d5bbe84263f38e9805ce",
   "parts": [
     {
       "file": "bootloader.bin",
       "offset": "0x0",
       "bytes": 22096,
-      "sha256": "d686caad2136760e9ec62345a5f35d4ea3f96192d21f43eaa4e510c8c8b21f44"
+      "sha256": "f1373c5fc8d61e16fac24e95e9cddf8b665b556d94ed1d816b2450559934f3f2"
     },
     {
       "file": "partitions.bin",
@@ -26,8 +27,8 @@
     {
       "file": "application.bin",
       "offset": "0x10000",
-      "bytes": 2184384,
-      "sha256": "912cf8d63c6e2f1855658ee2566dadb1ee23b611804c7fb73e787f714581255e"
+      "bytes": 2188656,
+      "sha256": "c17241c46f8b6014cc52f06e5a76b8997ec66f9751e4520f827b1ce4bb17d633"
     }
   ]
 }

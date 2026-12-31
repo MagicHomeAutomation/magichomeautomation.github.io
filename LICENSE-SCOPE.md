@@ -6,4 +6,4 @@ The MIT LICENSE covers the original installer application code, including first-
 
 The installer can deliver independently licensed files. The firmware application, bootloader and partition data are outside the grant for installer code. See firmware/LICENSE and firmware/EULA.md. A fork may use its own authorized firmware. Redistributing Magic Box binaries requires permission under their separate license.
 
-The original hat artwork, product logos and brand identifiers are outside the code license. See TRADEMARKS.md. Third-party drivers, flashing stubs and libraries remain under their respective licenses. Include their notices with the files they accompany. The 1002 installer archive contains both browser and firmware notices.
+The original hat artwork, product logos and brand identifiers are outside the code license. See TRADEMARKS.md. Third-party drivers, flashing stubs and libraries remain under their respective licenses. Include their notices with the files they accompany. The 1501 installer archive contains both browser and firmware notices.

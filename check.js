@@ -25,7 +25,7 @@ function view(state, title, message) {
   install.hidden = cancel.hidden = state !== "review";
   const factory = state === "review" && Boolean(current?.job?.factoryVersion);
   el("factory").hidden = !factory;
-  el("version").querySelector("strong").textContent = state === "ready" ? "Current Firmware Version:" : "Target Firmware Version:";
+  el("version").querySelector("strong").textContent = "Target Firmware Version:";
   consent.value = "";
   el("agreement").hidden = state !== "review";
   accepted.checked = false;
@@ -92,14 +92,14 @@ connect.onclick = async () => {
     const retry = await s.job.review();
     if (current !== s) return;
     if (s.job.factoryVersion) {
-      install.textContent = "Erase and install Mini 1002";
+      install.textContent = "Erase and install Mini 1501";
       view("review","Waveshare factory firmware · " + s.job.factoryVersion,
-        "Waveshare ESP32-S3-Touch-AMOLED-2.16 · Replace the verified factory image with Magic Box Mini 0.0.6-dev, build 1002.");
+        "Waveshare ESP32-S3-Touch-AMOLED-2.16 · Replace the verified factory image with Magic Box Mini 1.0.0, build 1501.");
       return;
     }
     install.textContent = retry ? "Retry installation" : "Install firmware";
     view("review",retry ? "Interrupted installation found" : "Blank flash confirmed",
-      "ESP32-S3 v0.2 · 16 MiB flash · 8 MiB PSRAM. Install Mini 1002 on the board you confirmed? Keep power connected until verification ends.");
+      "ESP32-S3 v0.2 · 16 MiB flash · 8 MiB PSRAM. Install Mini 1501 on the board you confirmed? Keep power connected until verification ends.");
   } catch (e) {
     if (s && current !== s) return;
     await close(s,true);
@@ -119,7 +119,7 @@ install.onclick = async () => {
   const s = current;
   const confirmation = consent.value;
   if (s.job.factoryVersion && confirmation !== "ERASE") return;
-  view("writing","Installing Mini 1002","Keep USB connected and this tab open. Each step has its own progress bar.");
+  view("writing","Installing Mini 1501","Keep USB connected and this tab open. Each step has its own progress bar.");
   try {
     await s.job.write(true,confirmation);
   } catch (e) {
