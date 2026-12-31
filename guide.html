@@ -14,9 +14,9 @@
   <main class="catalog">
     <a href="./">← Back to installer</a>
     <h1>Set up your Mini</h1>
-    <p class="label">1.0.0 RC3 · Build 1501</p>
-    <p>Bring one room and one light to a handheld controller. You can select rooms manually without beacons. Pair Manager 1.0.0-rc.3 with Mini 1.0.0 (1501). This is a public release candidate. Keep configured boards off USB. Firmware OTA is unavailable.</p>
-    <p>Start with <a href="https://www.home-assistant.io/installation/">Home Assistant</a> and a working light assigned to a room. No lamp yet? Try the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.3/docs/guide/virtual-light.md">optional virtual light</a> we used on a clean Home Assistant installation.</p>
+    <p class="label">1.0.0 RC4 · Build 1501</p>
+    <p>Bring one room and one light to a handheld controller. You can select rooms manually without beacons. Pair Manager 1.0.0-rc.4 with Mini 1.0.0 (1501). This is a public release candidate. Keep configured boards off USB. Firmware OTA is unavailable.</p>
+    <p>Start with <a href="https://www.home-assistant.io/installation/">Home Assistant</a> and a working light assigned to a room. No lamp yet? Try the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.4/docs/guide/virtual-light.md">optional virtual light</a> we used on a clean Home Assistant installation.</p>
     <p><a href="tutorial.html">Full two-room tutorial with SmartIR and iBeacons →</a></p>
     <article id="board">
       <h2>Before you start · Prepare the board</h2>
@@ -30,9 +30,9 @@
     </article>
     <article id="install">
       <h2>1. Install Magic Automation Manager</h2>
-      <p><strong>Install Manager v1.0.0-rc.3.</strong> Use an administrator account on Home Assistant 2026.11 or later. Back up Home Assistant first. Open Settings → Marketplace → Add from link and paste <code>https://github.com/mraquino007/magic-automation-manager-ha-release</code>. Follow the GitHub authorization prompts if asked. Open Settings → Devices &amp; services → Marketplace and select the repository device. Enable its Pre-release entity, turn the switch on and return to Marketplace. Verify Magic Automation Manager v1.0.0-rc.3 by mraquino007 and select Install, then Submit and Finish. Open Magic Home → Areas. If RC3 is unavailable, use the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/tag/v1.0.0-rc.3">release ZIP and SHA256SUMS</a> instead and follow these steps.</p>
+      <p><strong>Install Manager v1.0.0-rc.4.</strong> Use an administrator account on Home Assistant 2026.11 or later. Back up Home Assistant first. Open Settings → Marketplace → Add from link and paste <code>https://github.com/mraquino007/magic-automation-manager-ha-release</code>. Follow the GitHub authorization prompts if asked. Open Settings → Devices &amp; services → Marketplace and select the repository device. Enable its Pre-release entity, turn the switch on and return to Marketplace. Verify Magic Automation Manager v1.0.0-rc.4 by mraquino007 and select Install, then Submit and Finish. Open Magic Home → Areas. If RC4 is unavailable, use the <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/tag/v1.0.0-rc.4">release ZIP and SHA256SUMS</a> instead and follow these steps.</p>
       <ol>
-        <li>Compare the SHA-256 of <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/download/v1.0.0-rc.3/MAM-1.0.0-rc.3.zip">MAM-1.0.0-rc.3.zip</a> with <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/download/v1.0.0-rc.3/SHA256SUMS">SHA256SUMS</a>. Stop if they differ.</li>
+        <li>Compare the SHA-256 of <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/download/v1.0.0-rc.4/MAM-1.0.0-rc.4.zip">MAM-1.0.0-rc.4.zip</a> with <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/releases/download/v1.0.0-rc.4/SHA256SUMS">SHA256SUMS</a>. Stop if they differ.</li>
         <li>Extract the ZIP on your computer. Copy the <code>magic_automation_manager</code> folder inside <code>custom_components</code> into <code>/config/custom_components/</code> on Home Assistant. Create that parent folder if needed. Check that <code>/config/custom_components/magic_automation_manager/manifest.json</code> exists.</li>
         <li>Restart Home Assistant. Open <strong>Settings → Devices &amp; services → Add integration</strong>, choose <strong>Magic Automation Manager</strong> and complete setup. If already installed, check the existing integration after restarting.</li>
         <li>Open <strong>Magic Home → Areas</strong> and check your rooms. Expand the room and check your light. For a dimmable light, expand <strong>Brightness Schedule</strong> to review the ON brightness by time of day.</li>
@@ -45,7 +45,7 @@
     <article><h2>3. Adopt your Mini</h2><p>In Home Assistant, open <strong>Magic Home → Magic Boxes</strong>. When the Mini shows <strong>Awaiting adoption</strong>, match the name on the Mini and choose <strong>Adopt</strong>. Wait for the Mini to come online.</p></article>
     <article><h2>4. Publish a control</h2><p>Expand your Mini and choose <strong>Configure</strong>. Expand the room and select your light. Review the full selection because publishing replaces permissions on this Mini. Choose <strong>Publish</strong> once. Keep the Mini powered until <strong>Applied revision</strong> and <strong>Manager revision</strong> match the new revision. If the previous controls were restored, refresh and review the selection before retrying.</p></article>
     <article><h2>5. Try it out</h2><p>For dimmable lights, tap ON for scheduled brightness or drag across the button and release to choose a level. Wait for feedback before the next command.</p><p>Tap once to wake the screen. Swipe sideways for manual room selection. If it has multiple controls, press <strong>KEY3</strong> to find the light. Tap <strong>ON</strong> (turn on) or <strong>OFF</strong> (turn off). Check the change in Home Assistant and on the Mini. Restore the initial state.</p></article>
-    <p><a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.3/docs/guide/README.md">Illustrated manual</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.3/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
+    <p><a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.4/docs/guide/README.md">Illustrated manual</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.4/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
   </main>
   <footer>
     <div class="support">
@@ -54,7 +54,8 @@
       </div>
       <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
     </div>
-    <nav aria-label="Licenses and verification">
+    <nav aria-label="Support, licenses and verification">
+      <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/issues/new/choose" target="_blank" rel="noopener noreferrer">Help &amp; Support</a>
       <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
       <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
       <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>

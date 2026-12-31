@@ -13,7 +13,7 @@
 <body>
   <header><img src="hat.png" width="42" height="42" alt="">Magic Home</header>
 
-<main class="catalog tutorial" id="top"><a href="./">← USB installer</a> · <a href="guide.html">Quick start</a><p class="label">1.0.0 RC3 · Build 1501</p>
+<main class="catalog tutorial" id="top"><a href="./">← USB installer</a> · <a href="guide.html">Quick start</a><p class="label">1.0.0 RC4 · Build 1501</p>
 <h1>Magic Box Mini: Build a Home Assistant Remote That Knows Which Room It’s In</h1><nav aria-label="Tutorial sections"><a href="#story">The idea</a><a href="#supplies">Materials</a><a href="#areas">Rooms</a><a href="#manager">Install MAM</a><a href="#firmware">Flash the Mini</a><a href="#controls">Test controls</a><a href="#beacons">iBeacons</a><a href="#walk">Victory walk</a><a href="#next">What’s next</a></nav>
 <article id="story"><h2>1. Introduction</h2>
 <p>I wanted an air conditioner remote for my son’s bedroom. Somewhere along the way, I started wondering why I needed a different remote for every room. What if the same remote could figure out where I was?</p>
@@ -25,12 +25,12 @@
 </article>
 <article id="supplies"><h2>2. Bill of Materials</h2>
 <p><strong>What you’ll need at home</strong></p>
-<ul><li><strong>Home Assistant</strong> with administrator access, a current backup and file access to <code>/config</code>. I tested this with Core 2026.12.3. Starting from scratch? <a href="https://www.home-assistant.io/installation/">Install Home Assistant</a> first.</li><li><strong>Private 2.4 GHz Wi-Fi</strong> on the same IPv4 subnet as Home Assistant. The Home Assistant server can use Ethernet.</li><li><strong>One lamp and one air conditioner</strong> already controllable in Home Assistant. I use SmartIR with a <strong>Broadlink RM4</strong> to send infrared commands to the AC. <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.3/docs/guide/02-preparation.md#example-with-a-broadlink-rm4-and-smartir">See the RM4 setup example</a>. For another integration, check the temperature units and supported modes in the <a href="guide.html#install">compatibility notes</a>. To recreate the two-AC demo, add a second compatible AC.</li><li><strong>One computer with desktop Chrome</strong>, a USB data cable and a phone with a QR scanner. For the walk, use a charged Mini or a USB power bank.</li></ul>
+<ul><li><strong>Home Assistant</strong> with administrator access, a current backup and file access to <code>/config</code>. I tested this with Core 2026.12.3. Starting from scratch? <a href="https://www.home-assistant.io/installation/">Install Home Assistant</a> first.</li><li><strong>Private 2.4 GHz Wi-Fi</strong> on the same IPv4 subnet as Home Assistant. The Home Assistant server can use Ethernet.</li><li><strong>One lamp and one air conditioner</strong> already controllable in Home Assistant. I use SmartIR with a <strong>Broadlink RM4</strong> to send infrared commands to the AC. <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.4/docs/guide/02-preparation.md#example-with-a-broadlink-rm4-and-smartir">See the RM4 setup example</a>. For another integration, check the temperature units and supported modes in the <a href="guide.html#install">compatibility notes</a>. To recreate the two-AC demo, add a second compatible AC.</li><li><strong>One computer with desktop Chrome</strong>, a USB data cable and a phone with a QR scanner. For the walk, use a charged Mini or a USB power bank.</li></ul>
 <p><strong>Hardware for the remote and room detection</strong></p>
 <p>The two AliExpress links below are affiliate links. I may earn a commission if you buy through them. You can buy the same hardware elsewhere.</p>
 <ul><li><strong>1 × Waveshare ESP32-S3-Touch-AMOLED-2.16</strong>, 16 MiB flash. <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-touch-amoled-2.16.htm">Check the exact model at Waveshare</a> · <a href="https://s.click.aliexpress.com/e/_bRLsnyPe" rel="sponsored noopener noreferrer">Mini board on AliExpress</a>. Other screen sizes need different firmware.</li><li><strong>2 × programmable iBeacons</strong>, one per room, with batteries and the manufacturer’s setup app. I used two BP104D beacons. <a href="https://s.click.aliexpress.com/e/_ca17Anyy" rel="sponsored noopener noreferrer">Beacons I tested on AliExpress</a>. You can finish step 6 without them.</li></ul>
 <p><strong>Software for this build</strong></p>
-<p>Use Manager 1.0.0-rc.3 with Mini build 1501. Some illustrations show earlier versions. Follow the version numbers in the text.</p>
+<p>Use Manager 1.0.0-rc.4 with Mini build 1501. Some illustrations show earlier versions. Follow the version numbers in the text.</p>
 </article>
 <article id="areas"><h2>3. Assign Each Device to the Right Room</h2>
 <ol start="1"><li>Open <strong>Settings → Areas, labels &amp; zones</strong> in Home Assistant. Pick two existing areas or create them. I’ll use <strong>Guest room</strong> and <strong>Study</strong>.</li><li>Open <strong>Settings → Devices &amp; services → Entities</strong>. Find the bedside lamp, open its settings, choose <strong>Guest room</strong> as its area and save. Pick a single light or a switch you know operates that lamp. Groups and unavailable entities won’t appear in the Mini’s control list.</li><li>Repeat for the AC’s <strong>climate</strong> entity. Assign it to <strong>Study</strong> if that’s where it is. If you also have a Guest room AC, assign it to <strong>Guest room</strong>. Always use the actual locations in your home.</li><li>Write down the entity IDs. Examples include <strong>light.bedside</strong> and <strong>climate.study</strong>. Toggle the lamp in Home Assistant and restore its original state. With the AC already cooling, change the target by one step and change it back.</li></ol>
@@ -38,7 +38,7 @@
 </article>
 <article id="manager"><h2>4. Install Magic Automation Manager (MAM)</h2>
 <p>I wanted setup to feel like adopting a UniFi device. The Manager is where you’ll find your Mini and choose what it can control.</p>
-<p>Follow the <a href="guide.html#install">Manager installation instructions</a> for MAM 1.0.0-rc.3. Return here once Magic Home appears in the sidebar.</p>
+<p>Follow the <a href="guide.html#install">Manager installation instructions</a> for MAM 1.0.0-rc.4. Return here once Magic Home appears in the sidebar.</p>
 <p class="result"><strong>Check before moving on.</strong> Both rooms should appear under <strong>Magic Home → Areas</strong>. An empty <strong>Magic Boxes</strong> list is normal at this point.</p>
 </article>
 <article id="firmware"><h2>5. Install the Firmware on the Mini</h2>
@@ -92,7 +92,7 @@
 <p>I started with one AC in my son’s room. Now I can pick which lights and air conditioners each Mini controls, publish the selection from Home Assistant and carry the same remote between rooms.</p>
 <p>Next I’m translating the Mini’s screens and Wi-Fi setup into English and updating the illustrated guide to match. I also want to see how the room detection behaves in homes with different layouts. My hallway is just one test case.</p>
 <p>If you try the walk, tell me which two rooms you chose, where the display switched and whether it switched back in the same spot. What would you want to control next?</p>
-<p><a href="guide.html">Illustrated setup guide</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.3/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
+<p><a href="guide.html">Illustrated setup guide</a> · <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/blob/v1.0.0-rc.4/docs/guide/09-troubleshooting.md">Troubleshooting and recovery</a></p>
 </article><a href="#top">Back to top ↑</a></main><footer>
     <div class="support">
       <div><strong>Support Magic Home</strong>
@@ -100,7 +100,8 @@
       </div>
       <a class="coffee" href="https://buymeacoffee.com/magicbox" rel="noopener noreferrer" target="_blank">Buy us a Coffee ↗</a>
     </div>
-    <nav aria-label="Licenses and verification">
+    <nav aria-label="Support, licenses and verification">
+      <a href="https://github.com/mraquino007/magic-automation-manager-ha-release/issues/new/choose" target="_blank" rel="noopener noreferrer">Help &amp; Support</a>
       <a href="terms.html" target="_blank" rel="noopener noreferrer">Licenses &amp; terms</a>
       <a href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-party notices</a>
       <a href="SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">Checksums</a>
